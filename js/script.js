@@ -19,7 +19,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const params = new URLSearchParams(window.location.search);
   const src = params.get("utm_source") || params.get("ref");
   if (src) sessionStorage.setItem("ww_source", src.slice(0, 40));
-  document.getElementById("source").value = sessionStorage.getItem("ww_source") || "direct";
+  const sourceField = document.getElementById("source");
+  if (sourceField) sourceField.value = sessionStorage.getItem("ww_source") || "direct";
 
   /* ---------- Footer year ---------- */
   document.getElementById("year").textContent = new Date().getFullYear();
