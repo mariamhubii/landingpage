@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WattWise – Smart Meter Box Reader</title>
+  <meta name="description" content="WattWise turns your electricity meter readings into clear daily costs, budget tracking and alerts. Join the waitlist for our prototype.">
+
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#102D27',
+            deep: '#17483B',
+            lime: '#B9F36A',
+            offwhite: '#F7F9F5',
+            ink: '#17231F',
+            mist: '#E9EEE9'
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Our own styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-offwhite text-ink font-sans antialiased">
+
+  <!-- ===================== 1. NAVIGATION ===================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-forest/95 backdrop-blur border-b border-white/10">
+    <nav class="max-w-7xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
+      <a href="#home" class="flex items-center gap-2 text-white font-bold text-xl">
+        <span class="logo-mark"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+        WattWise
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
+        <li><a class="nav-link" href="#home">Home</a></li>
+        <li><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li><a class="nav-link" href="#features">Features</a></li>
+        <li><a class="nav-link" href="#about">About Us</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+
+      <a href="#waitlist" class="hidden lg:inline-flex btn-primary text-sm">Join the Waitlist</a>
+
+      <button id="menu-toggle" class="lg:hidden text-white text-2xl w-10 h-10" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="lg:hidden hidden border-t border-white/10 bg-forest">
+      <ul class="px-5 py-4 flex flex-col gap-1 text-white/90 font-medium">
+        <li><a class="mobile-link" href="#home">Home</a></li>
+        <li><a class="mobile-link" href="#how-it-works">How It Works</a></li>
+        <li><a class="mobile-link" href="#features">Features</a></li>
+        <li><a class="mobile-link" href="#about">About Us</a></li>
+        <li><a class="mobile-link" href="#contact">Contact</a></li>
+        <li class="pt-3"><a href="#waitlist" class="mobile-link btn-primary w-full justify-center">Join the Waitlist</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 2. HERO ===================== -->
+    <section id="home" class="relative bg-forest text-white overflow-hidden">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <span class="pill"><span class="dot"></span> Prototype in development · Join early</span>
+          <h1 class="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05] tracking-tight">
+            Your Electricity Bill Shouldn't Be a <span class="text-lime">Mystery.</span>
+          </h1>
+          <p class="mt-6 text-lg text-white/75 max-w-xl leading-relaxed">
+            Understand your electricity consumption, track your estimated costs, and stay in control of your monthly energy budget with WattWise.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#waitlist" class="btn-primary">Join the Waitlist <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i></a>
+            <a href="#how-it-works" class="btn-ghost">Discover How It Works</a>
+          </div>
+          <p class="mt-8 flex items-center gap-2 text-sm text-white/60">
+            <i class="fa-solid fa-shield-halved text-lime" aria-hidden="true"></i>
+            Designed for smarter, more transparent energy consumption.
+          </p>
+        </div>
+
+        <!-- Hero illustration (pure HTML/CSS, concept only) -->
+        <div class="relative" role="img" aria-label="Concept illustration: a small camera device reads a digital electricity meter and sends the reading to a phone showing daily usage and estimated cost">
+          <div class="hero-scene">
+            <!-- Meter -->
+            <div class="meter">
+              <div class="meter-label">ELECTRICITY METER</div>
+              <div class="meter-screen">002438.7 <small>kWh</small></div>
+              <div class="meter-leds"><span></span><span></span><span></span></div>
+              <div class="meter-plate">230V · 50Hz</div>
+            </div>
+
+            <!-- Camera device -->
+            <div class="camera">
+              <div class="camera-lens"></div>
+              <div class="camera-led"></div>
+            </div>
+            <div class="scan-beam" aria-hidden="true"></div>
+
+            <!-- Phone -->
+            <div class="phone">
+              <div class="phone-notch"></div>
+              <div class="phone-body">
+                <p class="text-[10px] text-ink/50 font-semibold">TODAY</p>
+                <p class="text-2xl font-extrabold text-ink">5.2 <span class="text-xs font-semibold text-ink/50">kWh</span></p>
+                <div class="mt-2 rounded-xl bg-forest text-white p-2.5">
+                  <p class="text-[9px] text-white/60">Estimated cost</p>
+                  <p class="text-lg font-bold text-lime">€1.56</p>
+                </div>
+                <div class="mt-2">
+                  <div class="flex justify-between text-[9px] text-ink/60"><span>Budget</span><span>€38.40 / €50</span></div>
+                  <div class="h-1.5 bg-mist rounded-full mt-1"><div class="h-full bg-deep rounded-full" style="width:77%"></div></div>
+                </div>
+                <div class="mini-bars mt-3" aria-hidden="true">
+                  <span style="height:40%"></span><span style="height:65%"></span><span style="height:50%"></span><span style="height:80%"></span><span style="height:55%"></span><span style="height:70%"></span><span class="on" style="height:60%"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-center text-xs text-white/40">Concept illustration – not a finished product.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. PROBLEM ===================== -->
+    <section id="problem" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="eyebrow">The problem</p>
+          <h2 class="section-title">Electricity Numbers Are Easy to Read. Understanding Them Isn't.</h2>
+          <p class="section-lead">Most people see numbers in kWh on their electricity meters but don't always understand what those numbers mean for their monthly expenses.</p>
+        </div>
+        <div class="mt-12 grid md:grid-cols-3 gap-6">
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></div>
+            <h3 class="card-title">Confusing Readings</h3>
+            <p class="card-text">Electricity meters display technical numbers that are difficult for ordinary users to interpret.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i></div>
+            <h3 class="card-title">Unexpected Costs</h3>
+            <p class="card-text">People may only realise how much electricity they have used when they receive their bill.</p>
+          </article>
+          <article class="card">
+            <div class="icon-box"><i class="fa-solid fa-wallet" aria-hidden="true"></i></div>
+            <h3 class="card-title">No Budget Awareness</h3>
+            <p class="card-text">It is difficult to know whether current electricity consumption will exceed the monthly budget.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. SOLUTION ===================== -->
+    <section id="about" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <p class="eyebrow">Our solution</p>
+          <h2 class="section-title">Meet WattWise – Your Personal Energy Assistant.</h2>
+          <p class="section-lead">WattWise reads the numbers on the meter you already have and translates them into plain language: what you used today, what it will likely cost, and how you're doing against your budget.</p>
+          <ul class="mt-6 space-y-3 text-ink/80">
+            <li class="flex gap-3"><i class="fa-solid fa-check text-deep mt-1" aria-hidden="true"></i> Works with your existing meter – no rewiring planned</li>
+            <li class="flex gap-3"><i class="fa-solid fa-check text-deep mt-1" aria-hidden="true"></i> Euros instead of kilowatt-hours</li>
+            <li class="flex gap-3"><i class="fa-solid fa-check text-deep mt-1" aria-hidden="true"></i> Built for students, tenants and households</li>
+          </ul>
+        </div>
+
+        <div class="grid sm:grid-cols-[1fr_auto_1.4fr] gap-4 items-stretch">
+          <div class="compare-box bg-mist">
+            <p class="compare-tag">Before</p>
+            <p class="font-mono text-3xl font-bold text-ink/80 mt-auto mb-auto">2438.7<span class="text-base"> kWh</span></p>
+            <p class="text-xs text-ink/50">What does this even mean?</p>
+          </div>
+          <div class="flex items-center justify-center text-deep text-2xl">
+            <i class="fa-solid fa-arrow-right hidden sm:block" aria-hidden="true"></i>
+            <i class="fa-solid fa-arrow-down sm:hidden" aria-hidden="true"></i>
+          </div>
+          <div class="compare-box bg-forest text-white">
+            <p class="compare-tag !bg-lime !text-forest">After</p>
+            <dl class="space-y-2.5 text-sm mt-2">
+              <div class="row"><dt>Today's consumption</dt><dd>5.2 kWh</dd></div>
+              <div class="row"><dt>Estimated cost</dt><dd>€1.56</dd></div>
+              <div class="row"><dt>Monthly budget</dt><dd>€50.00</dd></div>
+              <div class="row"><dt>Estimated spending</dt><dd>€38.40</dd></div>
+              <div class="row"><dt>Remaining budget</dt><dd class="text-lime">€11.60</dd></div>
+            </dl>
+          </div>
+          <p class="sm:col-span-3 text-xs text-ink/50"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Illustrative example values only – not real customer data.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 5. HOW IT WORKS ===================== -->
+    <section id="how-it-works" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="eyebrow">How it works</p>
+          <h2 class="section-title">Simple Technology. Clear Information.</h2>
+        </div>
+        <ol class="steps mt-14">
+          <li class="step">
+            <div class="step-icon"><i class="fa-solid fa-camera" aria-hidden="true"></i></div>
+            <p class="step-num">Step 1</p>
+            <h3 class="card-title">Capture</h3>
+            <p class="card-text">A small camera captures the electricity meter display.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><i class="fa-solid fa-expand" aria-hidden="true"></i></div>
+            <p class="step-num">Step 2</p>
+            <h3 class="card-title">Recognise</h3>
+            <p class="card-text">OCR technology identifies the numbers displayed on the meter.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><i class="fa-solid fa-calculator" aria-hidden="true"></i></div>
+            <p class="step-num">Step 3</p>
+            <h3 class="card-title">Calculate</h3>
+            <p class="card-text">The system calculates consumption and estimates the cost using the configured electricity price.</p>
+          </li>
+          <li class="step">
+            <div class="step-icon"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i></div>
+            <p class="step-num">Step 4</p>
+            <h3 class="card-title">Understand</h3>
+            <p class="card-text">View consumption, costs, budget and alerts through a simple dashboard.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 6. FEATURES ===================== -->
+    <section id="features" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="eyebrow">Features</p>
+          <h2 class="section-title">Everything You Need to Understand Your Energy.</h2>
+        </div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card feature">
+            <div class="icon-box"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></div>
+            <h3 class="card-title">Consumption Tracking</h3>
+            <p class="card-text">Monitor daily, weekly and monthly electricity usage.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><i class="fa-solid fa-euro-sign" aria-hidden="true"></i></div>
+            <h3 class="card-title">Cost Estimation</h3>
+            <p class="card-text">Convert electricity consumption into estimated costs in euros.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><i class="fa-solid fa-piggy-bank" aria-hidden="true"></i></div>
+            <h3 class="card-title">Budget Monitoring</h3>
+            <p class="card-text">Set a monthly budget and see how much you have spent and how much remains.</p>
+          </article>
+          <article class="card feature">
+            <div class="icon-box"><i class="fa-solid fa-bell" aria-hidden="true"></i></div>
+            <h3 class="card-title">Smart Alerts</h3>
+            <p class="card-text">Receive notifications when electricity consumption increases unusually.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. DASHBOARD PREVIEW ===================== -->
+    <section id="dashboard" class="py-20 lg:py-28 bg-forest text-white">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="eyebrow !text-lime">Dashboard preview</p>
+          <h2 class="section-title !text-white">Your Energy Overview at a Glance.</h2>
+          <p class="section-lead !text-white/70 mx-auto">A preview of the dashboard we're designing. All numbers below are illustrative sample data.</p>
+        </div>
+
+        <div class="dash mt-12">
+          <!-- Top bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-mist pb-4">
+            <div class="flex items-center gap-2 font-bold text-ink"><span class="logo-mark !w-7 !h-7 !text-xs"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span> My Apartment</div>
+            <span class="text-xs font-semibold bg-mist text-ink/70 px-3 py-1 rounded-full">Sample data · November</span>
+          </div>
+
+          <!-- KPI tiles -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+            <div class="kpi"><p class="kpi-label">Today's consumption</p><p class="kpi-value">5.2 <span>kWh</span></p><p class="kpi-note text-deep"><i class="fa-solid fa-arrow-down" aria-hidden="true"></i> 8% vs. yesterday</p></div>
+            <div class="kpi"><p class="kpi-label">Estimated cost today</p><p class="kpi-value">€1.56</p><p class="kpi-note">at €0.30 / kWh</p></div>
+            <div class="kpi"><p class="kpi-label">Monthly budget</p><p class="kpi-value">€50.00</p><p class="kpi-note">€38.40 spent so far</p></div>
+            <div class="kpi !bg-forest !border-forest"><p class="kpi-label !text-white/60">Budget remaining</p><p class="kpi-value !text-lime">€11.60</p><p class="kpi-note !text-white/60">5 days left</p></div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-4 mt-4">
+            <!-- History chart -->
+            <div class="panel lg:col-span-2">
+              <div class="flex justify-between items-baseline">
+                <h3 class="font-semibold text-ink">Consumption history</h3>
+                <span class="text-xs text-ink/50">Last 7 days · kWh</span>
+              </div>
+              <div class="chart" id="history-chart" role="img" aria-label="Bar chart of sample daily consumption over the last 7 days, between 4.1 and 7.3 kWh"></div>
+            </div>
+
+            <!-- Budget status -->
+            <div class="panel flex flex-col">
+              <h3 class="font-semibold text-ink">Budget status</h3>
+              <div class="ring mx-auto my-5" style="--p:77" role="img" aria-label="77% of the monthly budget used">
+                <div class="ring-inner"><span class="text-3xl font-extrabold text-ink">77%</span><span class="text-xs text-ink/50">used</span></div>
+              </div>
+              <p class="status-ok"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> On track for this month</p>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-4 mt-4">
+            <!-- Monthly comparison -->
+            <div class="panel lg:col-span-2">
+              <h3 class="font-semibold text-ink">Monthly comparison</h3>
+              <div class="mt-4 space-y-3 text-sm">
+                <div class="cmp"><span>September</span><div class="cmp-bar"><div style="width:88%"></div></div><span class="font-semibold">€44.10</span></div>
+                <div class="cmp"><span>October</span><div class="cmp-bar"><div style="width:96%"></div></div><span class="font-semibold">€47.90</span></div>
+                <div class="cmp"><span>November*</span><div class="cmp-bar"><div class="!bg-lime" style="width:84%"></div></div><span class="font-semibold">€41.80</span></div>
+              </div>
+              <p class="mt-3 text-xs text-ink/50">*Projected end-of-month estimate.</p>
+            </div>
+
+            <!-- Alert -->
+            <div class="panel">
+              <h3 class="font-semibold text-ink">Latest alert</h3>
+              <div class="mt-4 flex gap-3 p-3 rounded-xl bg-[#FFF6E5] text-[#7A4B00] text-sm">
+                <i class="fa-solid fa-triangle-exclamation mt-0.5" aria-hidden="true"></i>
+                <p>Usage on Thursday was <strong>40% higher</strong> than your usual weekday.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 text-center text-xs text-white/50">Mockup for illustration purposes. Final product design may differ.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 8. WHO IS IT FOR ===================== -->
+    <section id="audience" class="py-20 lg:py-28">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="eyebrow">Who it's for</p>
+          <h2 class="section-title">Designed for Everyday People.</h2>
+        </div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="card text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></div>
+            <h3 class="card-title">Students</h3>
+            <p class="card-text">Understand electricity expenses and manage limited budgets.</p>
+          </article>
+          <article class="card text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-key" aria-hidden="true"></i></div>
+            <h3 class="card-title">Tenants</h3>
+            <p class="card-text">Get better visibility into electricity consumption.</p>
+          </article>
+          <article class="card text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-people-roof" aria-hidden="true"></i></div>
+            <h3 class="card-title">Families</h3>
+            <p class="card-text">Identify opportunities to reduce unnecessary energy use.</p>
+          </article>
+          <article class="card text-center">
+            <div class="icon-box mx-auto"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
+            <h3 class="card-title">Landlords</h3>
+            <p class="card-text">Support transparent electricity monitoring in rental properties.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 9. SUSTAINABILITY / SDGs ===================== -->
+    <section id="sustainability" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="eyebrow">Sustainability</p>
+          <h2 class="section-title">Smarter Energy Choices for a Better Future.</h2>
+          <p class="section-lead">When people can see their energy use, they can make better choices. WattWise aims to support these UN Sustainable Development Goals.</p>
+        </div>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="sdg" style="--c:#E8B800">
+            <span class="sdg-num">7</span>
+            <h3 class="card-title">Affordable &amp; Clean Energy</h3>
+            <p class="card-text">Clear cost information helps households keep energy affordable and use it more efficiently.</p>
+          </article>
+          <article class="sdg" style="--c:#B8862B">
+            <span class="sdg-num">12</span>
+            <h3 class="card-title">Responsible Consumption</h3>
+            <p class="card-text">Visible daily usage encourages people to cut waste and consume more consciously.</p>
+          </article>
+          <article class="sdg" style="--c:#3F7E44">
+            <span class="sdg-num">13</span>
+            <h3 class="card-title">Climate Action</h3>
+            <p class="card-text">Lower unnecessary consumption means lower energy-related emissions.</p>
+          </article>
+          <article class="sdg" style="--c:#C8327A">
+            <span class="sdg-num">10</span>
+            <h3 class="card-title">Reduced Inequalities</h3>
+            <p class="card-text">Students and tenants gain the same energy insights as owners of modern smart homes.</p>
+          </article>
+        </div>
+        <p class="mt-6 text-xs text-ink/50">SDG references show our intended contribution. WattWise is not affiliated with or endorsed by the United Nations.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 10. WAITLIST ===================== -->
+    <section id="waitlist" class="py-20 lg:py-28 bg-forest text-white relative overflow-hidden">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="relative max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+        <div>
+          <p class="eyebrow !text-lime">Early access</p>
+          <h2 class="section-title !text-white">Be Among the First to Experience WattWise.</h2>
+          <p class="section-lead !text-white/75">We're exploring a smarter way to understand electricity consumption. Join our early interest list and help us shape the future of energy monitoring.</p>
+          <ul class="mt-8 space-y-4 text-white/80">
+            <li class="flex gap-3"><i class="fa-solid fa-flask text-lime mt-1" aria-hidden="true"></i> Hear about prototype progress first</li>
+            <li class="flex gap-3"><i class="fa-solid fa-comments text-lime mt-1" aria-hidden="true"></i> Share feedback that shapes the product</li>
+            <li class="flex gap-3"><i class="fa-solid fa-envelope-open text-lime mt-1" aria-hidden="true"></i> No spam – only project updates</li>
+          </ul>
+        </div>
+
+        <!-- Netlify Forms: when the site is hosted on Netlify, submissions appear in
+             Netlify dashboard > Forms > "waitlist" (and can be emailed to you). -->
+        <form id="waitlist-form" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="form-card" novalidate>
+          <input type="hidden" name="form-name" value="waitlist">
+          <!-- Which marketing channel the visitor came from (filled in by script.js from ?utm_source=...) -->
+          <input type="hidden" name="source" id="source" value="direct">
+          <!-- Spam trap: humans never see or fill this -->
+          <p class="hidden"><label>Leave empty: <input name="bot-field"></label></p>
+          <div id="form-message" class="form-message hidden" role="status" aria-live="polite"></div>
+
+          <div class="field">
+            <label for="name">Full name <span aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Alex Müller" required>
+            <p class="error" id="name-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Email address <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+            <p class="error" id="email-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="userType">I am a… <span aria-hidden="true">*</span></label>
+            <select id="userType" name="userType" required>
+              <option value="">Select one</option>
+              <option>Student</option>
+              <option>Tenant</option>
+              <option>Family</option>
+              <option>Landlord</option>
+              <option>Other</option>
+            </select>
+            <p class="error" id="userType-error"></p>
+          </div>
+
+          <div class="field">
+            <label for="challenge">What is your biggest challenge with electricity costs? <span class="font-normal text-ink/50">(optional)</span></label>
+            <textarea id="challenge" name="challenge" rows="3" placeholder="Tell us in a sentence or two"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="flex gap-3 items-start font-normal text-sm cursor-pointer">
+              <input id="consent" name="consent" type="checkbox" class="mt-1 w-4 h-4 accent-[#17483B]" required>
+              <span>I agree to be contacted about the WattWise project. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="error" id="consent-error"></p>
+          </div>
+
+          <button type="submit" id="submit-btn" class="btn-primary w-full justify-center">Join the Waitlist</button>
+          <p class="mt-3 text-xs text-ink/50 text-center">* Required fields</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 11. FOOTER ===================== -->
+  <footer id="contact" class="bg-[#0B211C] text-white/70">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-14 grid md:grid-cols-4 gap-10">
+      <div class="md:col-span-2">
+        <a href="#home" class="flex items-center gap-2 text-white font-bold text-xl">
+          <span class="logo-mark"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span> WattWise
+        </a>
+        <p class="mt-4 max-w-sm text-sm leading-relaxed">WattWise is a startup concept developing a camera-based smart meter reader that turns electricity readings into clear costs and budget insights.</p>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Navigate</h3>
+        <ul class="space-y-2 text-sm">
+          <li><a class="footer-link" href="#home">Home</a></li>
+          <li><a class="footer-link" href="#how-it-works">How It Works</a></li>
+          <li><a class="footer-link" href="#features">Features</a></li>
+          <li><a class="footer-link" href="#about">About Us</a></li>
+          <li><a class="footer-link" href="#waitlist">Join the Waitlist</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-white font-semibold mb-4">Contact</h3>
+        <a class="footer-link text-sm flex items-center gap-2 break-all" href="mailto:mariamshahzadi79@gmail.com">
+          <i class="fa-solid fa-envelope text-lime" aria-hidden="true"></i> mariamshahzadi79@gmail.com
+        </a>
+        <p class="text-sm mt-2 flex items-center gap-2">
+          <i class="fa-solid fa-location-dot text-lime" aria-hidden="true"></i> Larumseweg 76a
+        </p>
+        <div class="flex gap-3 mt-5">
+          <a href="mailto:mariamshahzadi79@gmail.com" class="social" aria-label="Send us an email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="max-w-7xl mx-auto px-5 lg:px-8 py-6 text-xs text-white/40">© <span id="year">2026</span> WattWise. Startup concept &amp; prototype – not yet commercially available.</p>
+    </div>
+  </footer>
+
+  <!-- Floating mobile CTA keeps the waitlist visible -->
+  <a href="#waitlist" id="float-cta" class="float-cta btn-primary">Join the Waitlist</a>
+
+  <script src="js/script.js?v=3"></script>
+  <!-- Vercel Web Analytics (counts visitors once enabled in the Vercel dashboard) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Microsoft Clarity (free heatmaps, scroll depth, click tracking).
+       1. Sign up at clarity.microsoft.com and add a project with your site URL.
+       2. Replace YOUR_CLARITY_ID below with the project ID it gives you. -->
+  <script>
+    var CLARITY_ID = "YOUR_CLARITY_ID";
+    if (CLARITY_ID.indexOf("YOUR_") !== 0) {
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", CLARITY_ID);
+    }
+  </script>
+</body>
+</html>
