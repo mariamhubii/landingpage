@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EnergyTogether – Understand your electricity costs before the bill arrives</title>
+    <meta
+      name="description"
+      content="EnergyTogether helps students, tenants and landlords in Belgium turn meter readings into estimated kWh and euro costs, track a budget, split shared costs and share readings. Join the early-access pilot." />
+    <meta name="theme-color" content="#123B2F" />
+
+    <!-- Social sharing (Open Graph / Twitter) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="EnergyTogether" />
+    <meta property="og:title" content="EnergyTogether – Understand your electricity costs before the bill arrives" />
+    <meta
+      property="og:description"
+      content="Turn a meter reading into an estimated cost in euros, split it fairly with housemates, and share it with your landlord. Join the early-access pilot." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="EnergyTogether – Understand your electricity costs before the bill arrives" />
+    <meta
+      name="twitter:description"
+      content="Estimate electricity costs from your meter readings, split shared costs and share readings with your landlord." />
+
+    <!-- Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet" />
+
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              forest: "#123B2F",
+              deep: "#1D5442",
+              cream: "#F7F2E8",
+              sand: "#EAE2D3",
+              ink: "#1A2420",
+              accent: "#E3A94B"
+            },
+            fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] }
+          }
+        }
+      };
+    </script>
+
+    <!-- Font Awesome icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+    <!-- Our own styles -->
+    <link rel="stylesheet" href="css/style.css?v=5" />
+  </head>
+
+  <body class="bg-cream text-ink font-sans antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-sand">
+      <nav class="max-w-6xl mx-auto px-5 lg:px-8 h-16 flex items-center justify-between" aria-label="Main navigation">
+        <a href="#top" class="brand" aria-label="EnergyTogether – back to top">
+          <span class="logo-mark"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+          EnergyTogether
+        </a>
+
+        <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-ink/75">
+          <li><a class="nav-link" href="#how-it-works">How it works</a></li>
+          <li><a class="nav-link" href="#benefits">Benefits</a></li>
+          <li><a class="nav-link" href="#example">Example</a></li>
+          <li><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+
+        <a href="#join" class="hidden md:inline-flex btn-primary btn-sm" data-cta="nav">Join the pilot</a>
+
+        <button
+          id="menu-toggle"
+          class="md:hidden text-forest text-2xl w-11 h-11"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </nav>
+
+      <div id="mobile-menu" class="md:hidden hidden border-t border-sand bg-cream">
+        <ul class="px-5 py-3 flex flex-col font-medium">
+          <li><a class="mobile-link" href="#how-it-works">How it works</a></li>
+          <li><a class="mobile-link" href="#benefits">Benefits</a></li>
+          <li><a class="mobile-link" href="#example">Example</a></li>
+          <li><a class="mobile-link" href="#faq">FAQ</a></li>
+          <li class="py-3">
+            <a href="#join" class="btn-primary w-full" data-cta="mobile-menu">Join the early-access pilot</a>
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===================== HERO ===================== -->
+      <section id="top" class="hero">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+          <div>
+            <p class="pill">For students, tenants &amp; landlords in Belgium</p>
+            <h1 class="mt-5 text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold leading-[1.08] tracking-tight text-white">
+              Understand your electricity costs <span class="text-accent">before the bill arrives.</span>
+            </h1>
+            <p class="mt-6 text-lg text-white/80 max-w-xl leading-relaxed">
+              Enter a meter reading and your tariff. EnergyTogether shows how many kWh you used, what that roughly costs in
+              euros, how it fits your budget, and what each housemate owes, ready to share with your landlord.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row gap-3">
+              <a href="#join" class="btn-primary btn-lg" data-cta="hero">
+                Join the early-access pilot <i class="fa-solid fa-arrow-down text-sm" aria-hidden="true"></i>
+              </a>
+              <a href="#how-it-works" class="btn-ghost btn-lg">See how it works</a>
+            </div>
+            <p class="mt-6 text-sm text-white/60">Free to join · No hardware needed · Leave the pilot anytime</p>
+          </div>
+
+          <!-- Illustrative app card (sample values) -->
+          <figure class="estimate-card" aria-labelledby="hero-card-caption">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/55">New reading</p>
+              <span class="tag">Illustrative example</span>
+            </div>
+            <dl class="mt-4 grid grid-cols-2 gap-3">
+              <div class="field-mock"><dt>Previous reading</dt><dd>1,250 kWh</dd></div>
+              <div class="field-mock"><dt>New reading</dt><dd>1,380 kWh</dd></div>
+              <div class="field-mock col-span-2"><dt>Your tariff</dt><dd>€0.30 per kWh</dd></div>
+            </dl>
+            <div class="mt-4 rounded-2xl bg-forest text-white p-5">
+              <p class="text-sm text-white/70">Estimated cost for 130 kWh</p>
+              <p class="text-4xl font-extrabold mt-1">€39.00</p>
+              <div class="mt-4 pt-4 border-t border-white/15 flex items-center justify-between text-sm">
+                <span class="text-white/75"><i class="fa-solid fa-users mr-1.5" aria-hidden="true"></i> Split by 3 tenants</span>
+                <span class="font-bold text-accent">€13.00 each</span>
+              </div>
+            </div>
+            <figcaption id="hero-card-caption" class="mt-3 text-xs text-ink/55">
+              Sample figures for illustration only – not real customer data.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== PROBLEM ===================== -->
+      <section id="problem" class="section">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow">The problem</p>
+            <h2 class="section-title">A meter number doesn't tell you what you owe.</h2>
+            <p class="section-lead">
+              Tenants and shared households often only find out what their electricity really cost when the annual
+              settlement arrives, and then have to work out who pays what.
+            </p>
+          </div>
+          <div class="mt-10 grid md:grid-cols-3 gap-5">
+            <article class="card">
+              <div class="icon-box"><i class="fa-solid fa-gauge" aria-hidden="true"></i></div>
+              <h3 class="card-title">kWh is hard to read</h3>
+              <p class="card-text">A reading like 1,380 kWh says little about what you've spent this month.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i></div>
+              <h3 class="card-title">Surprises at settlement</h3>
+              <p class="card-text">Advance payments can be far off, so a large extra bill can come as a shock.</p>
+            </article>
+            <article class="card">
+              <div class="icon-box"><i class="fa-solid fa-people-arrows" aria-hidden="true"></i></div>
+              <h3 class="card-title">Splitting causes friction</h3>
+              <p class="card-text">Housemates and landlords need a clear, shared record to agree on who pays what.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== HOW IT WORKS ===================== -->
+      <section id="how-it-works" class="section bg-white">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow">How it works</p>
+            <h2 class="section-title">Three simple steps.</h2>
+          </div>
+          <ol class="steps mt-10">
+            <li class="step">
+              <span class="step-num" aria-hidden="true">1</span>
+              <h3 class="card-title">Enter a reading and tariff</h3>
+              <p class="card-text">Type in the number from your meter and the price per kWh from your energy contract.</p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">2</span>
+              <h3 class="card-title">See kWh and euros</h3>
+              <p class="card-text">
+                EnergyTogether calculates your usage since the last reading, the estimated cost, and how it compares with
+                your budget.
+              </p>
+            </li>
+            <li class="step">
+              <span class="step-num" aria-hidden="true">3</span>
+              <h3 class="card-title">Share for review</h3>
+              <p class="card-text">
+                Split the cost between housemates and share the record with your landlord so everyone sees the same
+                numbers.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===================== BENEFITS ===================== -->
+      <section id="benefits" class="section">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8">
+          <div class="max-w-2xl">
+            <p class="eyebrow">Benefits</p>
+            <h2 class="section-title">Clear numbers for both sides of the rental.</h2>
+          </div>
+          <div class="mt-10 grid md:grid-cols-2 gap-6">
+            <article class="benefit">
+              <div class="flex items-center gap-3">
+                <div class="icon-box !mb-0"><i class="fa-solid fa-house-user" aria-hidden="true"></i></div>
+                <h3 class="text-xl font-bold">For students &amp; tenants</h3>
+              </div>
+              <ul class="check-list">
+                <li>See an estimated euro cost, not just kWh</li>
+                <li>Set a monthly budget and check if you're on track</li>
+                <li>Split shared costs fairly between housemates</li>
+                <li>Keep a dated history of your own readings</li>
+              </ul>
+            </article>
+            <article class="benefit">
+              <div class="flex items-center gap-3">
+                <div class="icon-box !mb-0"><i class="fa-solid fa-building" aria-hidden="true"></i></div>
+                <h3 class="text-xl font-bold">For landlords &amp; property managers</h3>
+              </div>
+              <ul class="check-list">
+                <li>Receive meter readings from tenants in one place</li>
+                <li>Review usage per unit with a clear history</li>
+                <li>Fewer disputes thanks to one shared record</li>
+                <li>Spot unusually high usage early</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== EXAMPLE CALCULATION ===================== -->
+      <section id="example" class="section bg-white">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <p class="eyebrow">Example</p>
+            <h2 class="section-title">From meter reading to each person's share.</h2>
+            <p class="section-lead">
+              This is the calculation EnergyTogether does for you. You enter the readings and your tariff; the app does
+              the rest.
+            </p>
+          </div>
+
+          <figure class="calc" aria-labelledby="calc-caption">
+            <span class="tag">Illustrative example</span>
+            <ol class="calc-rows">
+              <li>
+                <span>Usage</span>
+                <span class="calc-math">1,380 − 1,250 kWh</span>
+                <strong>130 kWh</strong>
+              </li>
+              <li>
+                <span>Estimated cost</span>
+                <span class="calc-math">130 kWh × €0.30</span>
+                <strong>€39.00</strong>
+              </li>
+              <li class="calc-total">
+                <span>Per tenant</span>
+                <span class="calc-math">€39.00 ÷ 3 tenants</span>
+                <strong>€13.00 each</strong>
+              </li>
+            </ol>
+            <figcaption id="calc-caption" class="mt-4 text-xs text-ink/55">
+              Illustrative estimate. Your actual bill depends on your contract, network costs, taxes and fixed fees.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===================== SIGN-UP ===================== -->
+      <section id="join" class="section bg-forest text-white">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8 grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <p class="eyebrow !text-accent">Early-access pilot</p>
+            <h2 class="section-title !text-white">Join the early-access pilot.</h2>
+            <p class="section-lead !text-white/80">
+              We're testing EnergyTogether with a small group of tenants and landlords in Belgium. Sign up and we'll invite
+              you when a pilot spot opens. Your feedback will shape what we build.
+            </p>
+            <ul class="mt-8 space-y-3 text-white/85">
+              <li class="flex gap-3"><i class="fa-solid fa-check text-accent mt-1" aria-hidden="true"></i> Free to take part</li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-accent mt-1" aria-hidden="true"></i> Only pilot-related emails, no spam</li>
+              <li class="flex gap-3"><i class="fa-solid fa-check text-accent mt-1" aria-hidden="true"></i> Ask us to remove your details at any time</li>
+            </ul>
+          </div>
+
+          <form id="signup-form" class="form-card" novalidate aria-describedby="form-intro">
+            <p id="form-intro" class="text-sm text-ink/60 mb-5">Takes about 30 seconds. Fields marked * are required.</p>
+            <div id="form-message" class="form-message hidden" role="status" aria-live="polite" tabindex="-1"></div>
+
+            <!-- Hidden campaign fields, filled from the page URL (?utm_source=...) -->
+            <input type="hidden" name="utm_source" id="utm_source" value="direct" />
+            <input type="hidden" name="utm_medium" id="utm_medium" value="" />
+            <input type="hidden" name="utm_campaign" id="utm_campaign" value="" />
+            <input type="hidden" name="_subject" value="New EnergyTogether pilot sign-up" />
+            <!-- Spam trap: real people never fill this in -->
+            <div class="hidden" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+
+            <div class="field">
+              <label for="name">Name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+              <p class="error" id="name-error"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email *</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-error" />
+              <p class="error" id="email-error"></p>
+            </div>
+
+            <fieldset class="field" aria-describedby="role-error">
+              <legend>I am a… *</legend>
+              <div class="role-grid">
+                <label class="role"><input type="radio" name="role" value="Student" required /> Student</label>
+                <label class="role"><input type="radio" name="role" value="Tenant" /> Tenant</label>
+                <label class="role"><input type="radio" name="role" value="Landlord" /> Landlord</label>
+                <label class="role"><input type="radio" name="role" value="Property manager" /> Property manager</label>
+              </div>
+              <p class="error" id="role-error"></p>
+            </fieldset>
+
+            <div class="field">
+              <label for="challenge">Your housing setup or biggest challenge <span class="optional">(optional)</span></label>
+              <textarea id="challenge" name="challenge" rows="3" maxlength="1000"
+                placeholder="e.g. 4 students sharing one meter, we never know who owes what"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="heard">How did you hear about us? <span class="optional">(optional)</span></label>
+              <select id="heard" name="heard_about">
+                <option value="">Choose one</option>
+                <option>Instagram</option>
+                <option>WhatsApp group</option>
+                <option>LinkedIn</option>
+                <option>Facebook group</option>
+                <option>Flyer / QR code</option>
+                <option>Friend or classmate</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="consent">
+                <input id="consent" name="consent" type="checkbox" value="yes" required aria-describedby="consent-error" />
+                <span>I agree that EnergyTogether may store my details and email me about the pilot. *</span>
+              </label>
+              <p class="error" id="consent-error"></p>
+            </div>
+
+            <button type="submit" id="submit-btn" class="btn-primary btn-lg w-full">Join the early-access pilot</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===================== FAQ ===================== -->
+      <section id="faq" class="section">
+        <div class="max-w-3xl mx-auto px-5 lg:px-8">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">Good to know.</h2>
+          <div class="mt-8 faq">
+            <details>
+              <summary>Does EnergyTogether connect to my meter or to Fluvius?</summary>
+              <p>
+                No. In the current pilot you enter meter readings yourself. There is no connection to live or digital
+                meters, Fluvius, or your energy supplier, and no hardware to install.
+              </p>
+            </details>
+            <details>
+              <summary>How accurate are the costs?</summary>
+              <p>
+                They are estimates based on the readings and the tariff per kWh you enter. Your real bill also includes
+                network costs, taxes and fixed fees, so it can differ.
+              </p>
+            </details>
+            <details>
+              <summary>Does EnergyTogether handle payments?</summary>
+              <p>
+                No. It shows how a shared cost could be split, but it does not collect or transfer money. Housemates and
+                landlords settle payments the way they already do.
+              </p>
+            </details>
+            <details>
+              <summary>What happens to my sign-up details?</summary>
+              <p>
+                We only use them to contact you about the pilot. Reply to any of our pilot emails to have them removed at
+                any time.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== REPEAT CTA ===================== -->
+      <section class="pb-20">
+        <div class="max-w-6xl mx-auto px-5 lg:px-8">
+          <div class="cta-band">
+            <div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ready for clearer electricity costs?</h2>
+              <p class="mt-2 text-white/75">Join the pilot. It's free and takes 30 seconds.</p>
+            </div>
+            <a href="#join" class="btn-primary btn-lg shrink-0" data-cta="bottom">Join the early-access pilot</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="border-t border-sand bg-cream">
+      <div class="max-w-6xl mx-auto px-5 lg:px-8 py-10 flex flex-col md:flex-row gap-6 md:items-center md:justify-between">
+        <div>
+          <a href="#top" class="brand">
+            <span class="logo-mark"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span> EnergyTogether
+          </a>
+          <p class="mt-2 text-sm text-ink/60">Clear electricity costs for shared homes in Belgium.</p>
+        </div>
+        <div class="text-sm">
+          <a class="footer-link" href="#join">Join the early-access pilot</a>
+          <p class="mt-2 text-ink/50">© <span id="year">2026</span> EnergyTogether</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script src="js/script.js?v=5"></script>
+    <!-- Vercel Web Analytics: cookieless, aggregate visitor counts. Enable it in the Vercel dashboard. -->
+    <script defer src="/_vercel/insights/script.js"></script>
+  </body>
+</html>
